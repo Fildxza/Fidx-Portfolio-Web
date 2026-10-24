@@ -19,6 +19,7 @@ export const PROJECT_CATEGORIES = [
   "IoT & Embedded",
   "Web Applications",
   "Research & Academic",
+  "Education & Games",
 ] as const;
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
 
@@ -1195,6 +1196,126 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     galleryNote:
       "Real screenshots from the project's own documentation, captured on the author's network during development. Select an image to open it full size.",
+  },
+  {
+    slug: "ammara-learning-games",
+    repoName: "AmmaraLearningGames",
+    title: "AmmaraGames — 3D Preschool Learning World",
+    summary:
+      "An offline 3D learning game for children aged 2 to 4+: a whole preschool and garden to explore, 16 learning worlds, a 10-game arcade and a gentle Quran-learning corner, in Bahasa Melayu and English, in a single HTML file with no tracking or ads.",
+    categories: ["Education & Games", "Web Applications"],
+    status: "v2.0 offline game",
+    visibility: "public",
+    repoUrl: "https://github.com/Fildxza/AmmaraLearningGames",
+    repoOwner: "Fildxza",
+    contributionType: "owner",
+    liveUrl: null,
+    featured: true,
+    published: true,
+    overview:
+      "AmmaraGames turns early learning into a walk around a 3D preschool and garden. Children move a character to glowing stations, answer picture questions with no timers, lives or failure screens, play ten mini-games and practise Hijaiyah letters. The whole game, including the 3D engine, fonts, pictures and music, is one HTML file of about 1.5 MB that opens by double-click.",
+    problem:
+      "Many children's apps need an account, an internet connection or advertising, and few work well on a shared classroom laptop. Preschool teachers and parents in Malaysia also want learning content that is Bahasa Melayu first, calm and free of pressure, and that can record progress without sending a child's data anywhere.",
+    audience: [
+      "Children aged 2 to 4+, playing in Bahasa Melayu or English",
+      "Preschool teachers running a class on one shared laptop or projector",
+      "Parents who want a game with no accounts, adverts or tracking",
+    ],
+    contribution:
+      "Repository owner and author of the code and original artwork, as stated in the project's MIT licence. The repository contains the 3D world, the learning engine, ten mini-games, the Jom Mengaji corner, the teacher area, the build script, unit and browser tests, a generated test report and research notes.",
+    architecture: {
+      caption: "How the game is organised, from the repository README and source layout.",
+      nodes: [
+        { label: "Single-file build", detail: "A build script bundles the engine, fonts, pictures and music into one offline HTML file and fails if it finds network-looking code." },
+        { label: "3D world", detail: "A Three.js preschool and garden of 17 areas, with a single layout source and a path-finding grid so no place is a dead end." },
+        { label: "Learning engine", detail: "16 worlds and 392 questions in two languages, chosen by age group and checked by a built-in validator." },
+        { label: "Mini-game arcade", detail: "Ten games whose rules are pure, unit-tested logic, each with the same simple frame and a first-completion sticker." },
+        { label: "Jom Mengaji", detail: "28 Hijaiyah letters and 20 short surahs, with the Tanzil Uthmani text compared with the source on every test run." },
+        { label: "Teacher area", detail: "Class lists, per-child progress and CSV export, stored only in the browser's local storage." },
+      ],
+    },
+    decisions: [
+      "Ship one offline HTML file with no network code, so it works on any classroom laptop and no child data leaves the machine; the end-to-end tests block and count every network request.",
+      "Remove pressure: no timers, no lives and no failure screens, so every attempt is encouraged and mistakes are free.",
+      "Put Bahasa Melayu first with English one tap away, and let the difficulty follow the child's age group.",
+      "Copy the Quran text verbatim from Tanzil and check it byte for byte automatically; bundle no recitation audio and let the narrator never read Arabic, because licences were not confirmed.",
+      "Let teachers customise questions, rewards and colours by editing one config block, with a checker that skips anything broken and lists it.",
+      "Lower the graphics quality automatically on weak machines, with a Light mode in the settings.",
+    ],
+    stack: ["JavaScript", "Three.js", "Web Audio API", "HTML", "CSS", "Node.js", "Puppeteer"],
+    features: [
+      { name: "Offline single-file game that opens by double-click", status: "implemented" },
+      { name: "3D preschool and garden with 17 areas, a minimap, a tap-to-walk map and a guide arrow", status: "implemented" },
+      { name: "16 learning worlds and 392 questions in Bahasa Melayu and English, by age group", status: "implemented" },
+      { name: "Ten mini-games: ruler, X and O, connect the dots, tracing, memory cards, shape puzzle, find it, bead patterns, count and sort, xylophone", status: "implemented" },
+      { name: "Teacher area with class lists, per-child progress and CSV export", status: "implemented" },
+      { name: "Live-synthesised music and sound effects with separate volumes", status: "implemented" },
+      { name: "Narrator that uses voices already installed on the computer", status: "implemented", detail: "Depends on the voices installed; many computers have no offline Malay voice, and how it sounds on real machines has not been checked." },
+      { name: "Jom Mengaji: 28 Hijaiyah letters and 20 short surahs", status: "experimental", detail: "The app says on every screen that the content has not yet been reviewed by a qualified Quran teacher." },
+    ],
+    security: [
+      "No network code: no accounts, analytics, adverts, telemetry or external links, and the browser tests record zero requests.",
+      "Names and results stay in the browser's local storage on that computer, with a two-step Delete all data in the teacher area.",
+      "The CSV export is protected against spreadsheet formula injection, and the teacher area is adult-only (hold the button for 1.5 seconds).",
+      "The README recommends first names or nicknames only.",
+    ],
+    limitations: [
+      "The Islamic content has not been reviewed by a qualified Quran teacher; the game says so, and no recitation audio is included.",
+      "Not verified: how the narrator sounds on a real computer, the music on real speakers, physical touch screens, other browsers, slow school laptops and play with real children aged 2 to 4.",
+      "Tracing checks the shape, not the stroke order, and Hijaiyah letter names have no audio.",
+      "Records are per browser and per file location, so progress does not follow a child between computers.",
+      "No public online version is linked yet; it runs from the downloaded HTML file.",
+    ],
+    future: [
+      "Have the Jom Mengaji content reviewed by a qualified Quran teacher, using the checklist already in the repository.",
+      "Test with real children and on touch screens, and listen to the narrator on a range of computers.",
+      "Publish the single file on GitHub Pages so it can be tried without downloading.",
+    ],
+    evidence:
+      "Verified from the public README, the source tree, the generated test report and the project's own screenshots. The README and report state 62 unit tests and 41 plus 13 browser checks passing in Chrome and Edge; I have not run them or the game for this page.",
+    cover: {
+      src: "/images/projects/ammara-learning-games/hall.jpg",
+      alt: "AmmaraGames gameplay: a child character in the 3D preschool main hall with learning stations, alphabet blocks and a star mascot",
+    },
+    gallery: [
+      {
+        src: "/images/projects/ammara-learning-games/hall.jpg",
+        alt: "The main hall of the 3D preschool with a child character, alphabet blocks, a colour house, a minimap and on-screen arrow buttons",
+        caption: "The main hall: the child walks to a glowing station, guided by a yellow arrow and a minimap.",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: "/images/projects/ammara-learning-games/menu.jpg",
+        alt: "AmmaraGames main menu with Play, Choose World, Collection, Arcade and Jom Mengaji buttons, an age selector and a BM/EN language switch",
+        caption: "Main menu in Bahasa Melayu, with the age group and BM/EN switch and a Teacher / Parent button.",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: "/images/projects/ammara-learning-games/playground.jpg",
+        alt: "The outdoor playground of the 3D garden with a slide, swings and a seesaw",
+        caption: "The garden: a playground with a slide, swings and a seesaw, one of six outdoor areas.",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: "/images/projects/ammara-learning-games/arcade.jpg",
+        alt: "The Mini-Game Arcade showing ten game cards",
+        caption: "The Mini-Game Arcade: ten games with the same Back, Help, Restart, Sound and Home frame.",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: "/images/projects/ammara-learning-games/jom-mengaji.jpg",
+        alt: "Jom Mengaji showing Surah Al-Ikhlas in Uthmani script with a note that the content has not yet been reviewed by a qualified Quran teacher",
+        caption: "Jom Mengaji: Surah Al-Ikhlas in Uthmani script, with the review notice the game shows on every screen.",
+        width: 1600,
+        height: 900,
+      },
+    ],
+    galleryNote:
+      "Screenshots from the project's own documentation, captured from the running game. Select an image to open it full size.",
   },
 ];
 

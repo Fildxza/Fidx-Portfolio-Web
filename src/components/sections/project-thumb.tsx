@@ -7,6 +7,7 @@ const HUES: Record<string, number> = {
   "IoT & Embedded": 45,
   "Web Applications": 255,
   "Research & Academic": 80,
+  "Education & Games": 20,
 };
 
 /**

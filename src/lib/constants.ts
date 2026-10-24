@@ -24,6 +24,7 @@ export const siteConfig = {
  * /projects "More Projects" page if it's a public, non-fork repo.
  */
 export const FEATURED_REPO_ORDER = [
+  "AmmaraLearningGames",
   "BocorCheck-OSINT",
   "Ghost-Cyber-Intelligence-Workstation",
   "nx205-firmware-analysis",
