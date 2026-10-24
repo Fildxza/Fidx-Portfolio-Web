@@ -26,6 +26,7 @@ export const siteConfig = {
 export const FEATURED_REPO_ORDER = [
   "BocorCheck-OSINT",
   "Ghost-Cyber-Intelligence-Workstation",
+  "nx205-firmware-analysis",
   "EMV-Smart-Card-Security-Analysis",
   "fidxDFT-DigitalForensicsTool-",
   "Neuro-Track",

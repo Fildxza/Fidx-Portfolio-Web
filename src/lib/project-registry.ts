@@ -1080,6 +1080,122 @@ export const CASE_STUDIES: CaseStudy[] = [
     galleryNote:
       "Captured from the local development build on 22 Oct 2026. The artwork photographs belong to Arrow Space Studio and are shown as previews pending its approval, and the contact email shown is a placeholder. Select an image to open it full size.",
   },
+  {
+    slug: "nx205-firmware-analysis",
+    repoName: "nx205-firmware-analysis",
+    title: "NX205 Firmware & Connectivity Studio",
+    summary:
+      "A local, read-only workstation for a TP-Link router: it inspects the firmware file (SHA-256, format and embedded-structure heuristics), runs five network diagnostics and keeps a timestamped evidence log, in a Python app with no third-party dependencies.",
+    categories: ["Digital Forensics", "Cybersecurity"],
+    status: "Personal project",
+    visibility: "public",
+    repoUrl: "https://github.com/Fildxza/nx205-firmware-analysis",
+    repoOwner: "Fildxza",
+    contributionType: "owner",
+    liveUrl: null,
+    featured: true,
+    published: true,
+    overview:
+      "Built around my own TP-Link Archer NX205(EU) V1, this is a small local web app on top of a Python engine. It computes integrity hashes and detects the format of the firmware image, runs live ICMP, DNS, TCP and HTTP reachability checks against the router, and records everything as evidence that can be exported to CSV or JSON. It runs on my PC, not on the router.",
+    problem:
+      "Router firmware is usually a black box, and the admin web page tells you little about whether the connection itself is healthy. I wanted a repeatable way to see what is actually inside the firmware file I was given and to measure the connection honestly, instead of clicking around a vendor interface.",
+    audience: ["Students and hobbyists who want to inspect a firmware file and test a router's reachability without changing the device"],
+    contribution:
+      "Repository owner. The repository contains the Python engine, the local server and JSON API, the web interface in plain HTML, CSS and JavaScript, earlier console and static-dashboard prototypes, and 68 unit tests (as reported in the README).",
+    architecture: {
+      caption: "Layers and responsibilities, from the repository README and source layout.",
+      nodes: [
+        { label: "Launcher", detail: "workstation.py starts the local server, detects the default gateway and opens the browser." },
+        { label: "Local server", detail: "A standard-library http.server bound to 127.0.0.1 that serves the UI and a JSON API." },
+        { label: "Firmware engine", detail: "SHA-256 and MD5 hashing, magic-byte format detection, version parsing and embedded-structure heuristics." },
+        { label: "Network engine", detail: "ICMP, DNS, TCP and HTTP probes plus default-gateway detection, each reported independently." },
+        { label: "Evidence log", detail: "Timestamped diagnostic events and manual observations, exportable as CSV or JSON." },
+        { label: "Web UI", detail: "A static page in vanilla HTML, CSS and JavaScript with no framework, CDN or build step." },
+      ],
+    },
+    decisions: [
+      "Use only the Python standard library and a framework-free UI, so there is nothing to install and nothing hidden behind a dependency.",
+      "Keep every router check read-only and unauthenticated by construction: no login, no configuration changes, no credential storage.",
+      "Label every value as REAL, UNAVAILABLE, ERROR or PLACEHOLDER, so a number is never shown unless the engine measured it.",
+      "Look into custom firmware first and rule it out: the image is vendor-signed, newer builds block downgrades and there is no community port, so the project stays on analysis and diagnostics.",
+      "Do not redistribute the vendor firmware; the tool is pointed at the user's own copy.",
+    ],
+    stack: ["Python", "http.server", "hashlib", "socket", "unittest", "HTML", "CSS", "JavaScript"],
+    features: [
+      { name: "SHA-256 and MD5 integrity digests computed from the local firmware file", status: "implemented" },
+      { name: "Magic-byte format detection and build/version parsing of the vendor image", status: "implemented" },
+      { name: "Embedded-structure findings: U-Boot image, gzip payloads, device-tree blobs and SquashFS filesystems with offsets", status: "implemented", detail: "Heuristic scanning only; it does not unpack or claim to read proprietary internals." },
+      { name: "Five independent read-only network checks: router ICMP, internet ICMP, DNS, router TCP port and router HTTP", status: "implemented" },
+      { name: "Default-gateway detection", status: "implemented" },
+      { name: "Evidence and history log with CSV and JSON export", status: "implemented" },
+      { name: "Earlier console inspector and static HTML dashboard prototypes", status: "implemented", detail: "Kept in the repository for reference." },
+      { name: "Latency history, scheduled diagnostics and saved gateway profiles", status: "planned", detail: "Listed in the README's ideas." },
+      { name: "Firmware diff view and single-file packaging", status: "planned", detail: "Listed in the README's ideas." },
+    ],
+    security: [
+      "The UI and API run on this PC only (127.0.0.1) and are not installed on the router.",
+      "Router checks are unauthenticated and read-only: no flashing, no configuration changes, no credential, cookie or SIM storage.",
+      "No signature-verification or anti-rollback bypass, and no device-identity or carrier-restriction tampering.",
+      "An HTTP answer is reported only as proof that a web server responded, never as proof that firmware or admin data was read.",
+    ],
+    limitations: [
+      "The 68 tests validate the software only; the README says the physical router is checked only when the app is run on the author's own network.",
+      "Firmware structure findings are heuristic scans of a file, not an unpacked or verified image.",
+      "The vendor firmware package is not in the repository, so Firmware Studio needs your own copy.",
+      "Developed and tested on Windows 11 with Python 3.11.",
+    ],
+    future: [
+      "Chart latency over time and run the diagnostics on a schedule to catch a router that drifts overnight.",
+      "Add a traceroute or path-MTU check, still read-only.",
+      "Compare a newer official firmware build at the metadata level, and package the tool as a single executable.",
+    ],
+    evidence:
+      "Verified from the public README, the source tree and the project's own screenshots, which the README describes as real output from the author's own network. The README reports 68 passing unit tests; I have not run them or the app for this page.",
+    relatedLab: { label: "See hashing and signature checks in the Forensics Lab" },
+    cover: {
+      src: "/images/projects/nx205-firmware-analysis/overview.png",
+      alt: "NX205 Connectivity and Firmware Studio overview screen showing a connection path from this PC to the gateway and the internet, with latency and a session summary",
+    },
+    gallery: [
+      {
+        src: "/images/projects/nx205-firmware-analysis/overview.png",
+        alt: "Overview screen with a connection path from this PC to the gateway and the internet, measured latency and packet loss, a session summary and recent real events",
+        caption: "Overview: the connection path and summary are built only from numbers the engine measured, each tagged REAL.",
+        width: 1440,
+        height: 960,
+      },
+      {
+        src: "/images/projects/nx205-firmware-analysis/firmware.png",
+        alt: "Firmware Studio screen with file size, detected format, header bytes, SHA-256 and MD5 digests and a table of embedded structures with offsets",
+        caption: "Firmware Studio: integrity digests, detected format and embedded-structure findings, all computed from the local file.",
+        width: 1440,
+        height: 960,
+      },
+      {
+        src: "/images/projects/nx205-firmware-analysis/diagnostics.png",
+        alt: "Network screen with five check results: router ICMP, internet ICMP and DNS marked real, router TCP port and router HTTP marked unavailable",
+        caption: "Network: five independent checks. Two failed here and are shown as UNAVAILABLE with the real error rather than hidden.",
+        width: 1440,
+        height: 960,
+      },
+      {
+        src: "/images/projects/nx205-firmware-analysis/evidence.png",
+        alt: "Evidence and history screen with a timestamped list of real diagnostic events and a manual observation, with CSV and JSON export buttons",
+        caption: "Evidence: a timestamped record of diagnostic events and manual observations, exportable to CSV or JSON.",
+        width: 1440,
+        height: 960,
+      },
+      {
+        src: "/images/projects/nx205-firmware-analysis/settings.png",
+        alt: "Settings screen with the diagnostic target, port and scheme, and a note that the app never stores router passwords or changes router settings",
+        caption: "Settings: the diagnostic target, with a plain statement that no credentials are stored and nothing on the router is changed.",
+        width: 1440,
+        height: 960,
+      },
+    ],
+    galleryNote:
+      "Real screenshots from the project's own documentation, captured on the author's network during development. Select an image to open it full size.",
+  },
 ];
 
 export const publishedCaseStudies = () => CASE_STUDIES.filter((c) => c.published);
