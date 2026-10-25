@@ -465,7 +465,24 @@ export const CASE_STUDIES: CaseStudy[] = [
     limitations: ["A research prototype; the terminal is a simulated interface, not connected to real systems."],
     future: [],
     evidence:
-      "Verified from the repository description and the component files present in the source tree. I have not executed the app for this page.",
+      "Verified from the repository description and the component files present in the source tree. I have not executed the app for this page. The repository has no screenshots of the app, so the image here is an illustration I made, not a capture.",
+    cover: {
+      src: "/images/projects/ops-mission-control/illustration.png",
+      alt: "Illustration of a cyber command terminal showing a boot sequence and status readout, with side panels for network, security and an event log",
+      tag: "Illustration",
+    },
+    galleryTitle: "Illustration",
+    gallery: [
+      {
+        src: "/images/projects/ops-mission-control/illustration.png",
+        alt: "Illustration of a cyber command terminal showing a boot sequence and status readout, with side panels for network, security and an event log",
+        caption: "The idea of the project: a boot sequence into an interactive command terminal, with supporting panels for network, security and events.",
+        width: 1600,
+        height: 900,
+      },
+    ],
+    galleryNote:
+      "This is an illustration made for this page, not a screenshot of the app. The log lines and figures are invented, and the real interface is a simulated research prototype that is not connected to any real system.",
   },
   {
     slug: "pcap-defender-analyzer",
@@ -519,7 +536,24 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     future: [],
     evidence:
-      "Verified from the public README and the page and component files in the source tree. I have not executed the app for this page.",
+      "Verified from the public README and the page and component files in the source tree. I have not executed the app for this page. The repository has no screenshots of the app, so the image here is an illustration I made, not a capture.",
+    cover: {
+      src: "/images/projects/pcap-defender-analyzer/illustration.png",
+      alt: "Illustration of a network forensics workspace with a packet table, a traffic chart, threat alerts and a network topology",
+      tag: "Illustration",
+    },
+    galleryTitle: "Illustration",
+    gallery: [
+      {
+        src: "/images/projects/pcap-defender-analyzer/illustration.png",
+        alt: "Illustration of a network forensics workspace with a packet table, a traffic chart, threat alerts and a network topology",
+        caption: "The idea of the project: a packet inspector, traffic chart, threat alerts and network topology for the first pass of a network investigation.",
+        width: 1600,
+        height: 900,
+      },
+    ],
+    galleryNote:
+      "This is an illustration made for this page, not a screenshot of the app. The packets, addresses and alerts are invented, and whether the real app analyses real captures or sample data has not been verified.",
     relatedLab: { label: "Explore detection ideas in the Log Explorer lab" },
   },
   {
@@ -570,7 +604,24 @@ export const CASE_STUDIES: CaseStudy[] = [
     limitations: ["Whether the dashboards show live or sample data has not been verified, so treat the figures as illustrative."],
     future: [],
     evidence:
-      "Verified from the public README and the page and component files in the source tree. I have not executed the app for this page.",
+      "Verified from the public README and the page and component files in the source tree. I have not executed the app for this page. The repository has no screenshots of the app, so the image here is an illustration I made, not a capture.",
+    cover: {
+      src: "/images/projects/fildza-data-centre/illustration.png",
+      alt: "Illustration of a data-centre dashboard with a server rack, utilisation bars, a threat map and an alert log, with Data Centre and Cyber Defense tabs",
+      tag: "Illustration",
+    },
+    galleryTitle: "Illustration",
+    gallery: [
+      {
+        src: "/images/projects/fildza-data-centre/illustration.png",
+        alt: "Illustration of a data-centre dashboard with a server rack, utilisation bars, a threat map and an alert log, with Data Centre and Cyber Defense tabs",
+        caption: "The idea of the project: data-centre status and a cyber-defence view side by side, with server and GPU utilisation, a threat map and an alert log.",
+        width: 1600,
+        height: 900,
+      },
+    ],
+    galleryNote:
+      "This is an illustration made for this page, not a screenshot of the app. All values are invented, and the real dashboards may show sample data.",
   },
   {
     slug: "drone-bait-deployer",
@@ -678,7 +729,24 @@ export const CASE_STUDIES: CaseStudy[] = [
     limitations: ["Requires a modern browser with camera access; behaviour has not been tested across devices for this page."],
     future: [],
     evidence:
-      "Verified from the public README and the face-detection camera component in the source tree. I have not executed the app for this page.",
+      "Verified from the public README and the face-detection camera component in the source tree. I have not executed the app for this page. The repository has no screenshots of the app, so the image here is an illustration I made, not a capture.",
+    cover: {
+      src: "/images/projects/smart-focus-camera/illustration.png",
+      alt: "Illustration of a camera viewfinder with a face-tracking mesh, a face label with a confidence score, a frame-rate chip and a bottom control bar",
+      tag: "Illustration",
+    },
+    galleryTitle: "Illustration",
+    gallery: [
+      {
+        src: "/images/projects/smart-focus-camera/illustration.png",
+        alt: "Illustration of a camera viewfinder with a face-tracking mesh, a face label with a confidence score, a frame-rate chip and a bottom control bar",
+        caption: "The idea of the project: a live camera feed with a face-tracking overlay, a confidence label and a frame-rate monitor.",
+        width: 1600,
+        height: 900,
+      },
+    ],
+    galleryNote:
+      "This is an illustration made for this page, not a screenshot of the app. The figure is an abstract drawing, not a real person, and the values are invented.",
   },
   {
     slug: "aj-airconditioning-services-website",
