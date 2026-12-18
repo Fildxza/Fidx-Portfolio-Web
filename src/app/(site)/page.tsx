@@ -18,16 +18,16 @@ export default function HomePage() {
     name: siteConfig.name,
     url: siteConfig.url,
     email: siteConfig.email,
-    jobTitle: "Network Engineer (Training)",
-    worksFor: { "@type": "Organization", name: "IPENET Solutions Sdn. Bhd." },
+    jobTitle: "Training Engineer",
+    worksFor: { "@type": "Organization", name: "Microsoft Malaysia" },
     address: {
       "@type": "PostalAddress",
       addressLocality: siteConfig.location,
     },
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "Universiti Tun Abdul Razak (UNIRAZAK)",
-    },
+    alumniOf: [
+      { "@type": "CollegeOrUniversity", name: "Universiti Sains Malaysia (USM)" },
+      { "@type": "CollegeOrUniversity", name: "Universiti Pertahanan Nasional Malaysia (UPNM)" },
+    ],
     knowsAbout: ["Digital forensics", "Cybersecurity", "OSINT", "IT support", "Network diagnostics", "Python"],
     hasCredential: {
       "@type": "EducationalOccupationalCredential",

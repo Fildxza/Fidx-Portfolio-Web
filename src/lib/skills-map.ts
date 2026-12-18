@@ -28,7 +28,7 @@ const PAVILION = WORK("Pavilion");
 const SCHINDLER = WORK("Antah Schindler");
 const BOCORCHECK = PROJECT("BocorCheck");
 const SECURITY_PLUS = CERT("CompTIA Security+");
-const UNIRAZAK = STUDY("UNIRAZAK");
+const UPNM = STUDY("UPNM");
 
 type SkillMeta = {
   short?: string;
@@ -115,7 +115,7 @@ const SKILL_META: Record<string, SkillMeta> = {
   "computer forensics fundamentals": {
     short: "Forensics Fundamentals",
     note: "Studied as part of the B.IT (Computer Forensics) degree.",
-    sources: [UNIRAZAK],
+    sources: [UPNM],
   },
   python: {
     note: "Backend language for BocorCheck.",
@@ -136,7 +136,7 @@ const SKILL_META: Record<string, SkillMeta> = {
   },
   "agile sdlc": {
     note: "Applied across design, development and structured user acceptance testing on the final year project.",
-    sources: [BOCORCHECK, UNIRAZAK],
+    sources: [BOCORCHECK, UPNM],
   },
 };
 

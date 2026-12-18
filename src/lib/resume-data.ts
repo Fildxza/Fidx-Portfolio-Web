@@ -15,27 +15,22 @@ import { CERTIFICATE_GALLERY } from "@/lib/certificates-data";
  * connected, everything here becomes editable from /admin instead.
  */
 
-export const ABOUT_TEXT = `I'm an IT student based in Penang, Malaysia, currently finishing a degree in Computer Forensics at UNIRAZAK while holding down real operational IT work on the side. My path into this field wasn't purely academic — it started on the ground, maintaining building automation systems and elevator controllers, then moved into IT helpdesk work resolving hardware, software, and network tickets for end users.
+export const ABOUT_TEXT = `I'm an IT student based in Penang, Malaysia, currently finishing a degree in Computer Forensics at UPNM while holding down real operational IT work on the side. My path into this field wasn't purely academic — it started on the ground, maintaining building automation systems and elevator controllers, then moved into IT helpdesk work resolving hardware, software, and network tickets for end users.
 
 That mix gives me a practical, troubleshooting-first mindset: I've diagnosed faults across HVAC and BAS networks, kept banking apps running for internal teams, and dug through logs to catch problems before they became outages. Lately I've been pointing that same instinct toward cybersecurity and digital forensics, building BocorCheck, an OSINT-based tool that turns raw breach data into plain-language risk scores people can actually act on.
 
-Today I'm a Network Engineer (Training) at IPENET Solutions Sdn. Bhd., working hands-on across network infrastructure, ELV systems, servers and day-to-day IT support. Alongside my CompTIA Security+ certification, I've completed 30 credentials from Cisco, Fortinet, Microsoft, Google, IBM, Splunk and Malaysia's Ministry of Digital, and placed Top 10 in the 3108 CTF: Bayang Satria 2025.`;
+Today I'm a Training Engineer at Microsoft Malaysia, and I've started a Pre-Master in Electrical Engineering at Universiti Sains Malaysia (USM). Alongside my CompTIA Security+ certification, I've completed 30 credentials from Cisco, Fortinet, Microsoft, Google, IBM, Splunk and Malaysia's Ministry of Digital, and placed Top 10 in the 3108 CTF: Bayang Satria 2025.`;
 
 export const EXPERIENCE: Experience[] = [
   {
-    id: "exp-ipenet",
-    role: "Network Engineer (Training)",
-    company: "IPENET Solutions Sdn. Bhd.",
+    id: "exp-microsoft",
+    role: "Training Engineer",
+    company: "Microsoft Malaysia",
     location: "Malaysia",
-    start_date: "2026-11-01",
+    start_date: "2026-12-01",
     end_date: null,
     is_current: true,
-    bullets: [
-      "Supporting the installation, configuration and troubleshooting of client LAN/WAN and Wi-Fi networks, including switches, routers, access points and structured cabling.",
-      "Working on ELV systems such as CCTV/IP surveillance and access control, from installation through testing and commissioning.",
-      "Assisting with server and system setup, user administration and routine maintenance across client environments.",
-      "Providing on-site and remote IT support, diagnosing hardware, software and connectivity issues and documenting each resolution.",
-    ],
+    bullets: [],
     sort_order: 0,
   },
   {
@@ -129,8 +124,18 @@ export const EXPERIENCE: Experience[] = [
 
 export const EDUCATION: Education[] = [
   {
-    id: "edu-unirazak",
-    institution: "Universiti Tun Abdul Razak (UNIRAZAK)",
+    id: "edu-usm",
+    institution: "Universiti Sains Malaysia (USM)",
+    credential: "Pre-Master in Electrical Engineering",
+    field: null,
+    start_date: "2026-12-01",
+    end_date: null,
+    score: null,
+    sort_order: 0,
+  },
+  {
+    id: "edu-upnm",
+    institution: "Universiti Pertahanan Nasional Malaysia (UPNM)",
     credential: "Bachelor of Information Technology (Computer Forensics), Hons",
     field: "Long-Distance Learning",
     start_date: "2024-01-01",
@@ -158,7 +163,7 @@ export const PROJECTS: Project[] = [
     description:
       "Checks personal data exposure using OSINT techniques and the Have I Been Pwned (HIBP) API, translating raw breach data into a plain-language, tiered (Low/Medium/High/Critical) risk score.",
     long_description:
-      "Final Year Project at UNIRAZAK (Bachelor of IT – Computer Forensics). Built the backend with Python (Flask) and MySQL, integrated a local LLM (Ollama) to generate personalised, privacy-preserving mitigation guidance without sending user data to third-party AI services, and delivered real-time breach alerts via Telegram. Applied Agile SDLC across the design, development, and testing lifecycle, including structured user acceptance testing.",
+      "Final Year Project at UPNM (Bachelor of IT – Computer Forensics). Built the backend with Python (Flask) and MySQL, integrated a local LLM (Ollama) to generate personalised, privacy-preserving mitigation guidance without sending user data to third-party AI services, and delivered real-time breach alerts via Telegram. Applied Agile SDLC across the design, development, and testing lifecycle, including structured user acceptance testing.",
     tech_stack: ["Python", "Flask", "MySQL", "Ollama", "OSINT", "HIBP API", "Telegram Bot API"],
     repo_url: "https://github.com/Fildxza/BocorCheck-OSINT",
     live_url: null,

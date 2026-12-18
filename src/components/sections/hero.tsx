@@ -124,7 +124,7 @@ export async function Hero() {
           </FloatingChip>
           <FloatingChip className="-left-2 bottom-8 sm:-left-6" delay="2.4s">
             <Network className="size-4 text-brand" />
-            Network · ELV · Systems
+            Microsoft · Pre-Master EE
           </FloatingChip>
         </HeroPhotoFrame>
       </div>
