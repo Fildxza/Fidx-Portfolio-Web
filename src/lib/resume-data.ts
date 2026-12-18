@@ -19,18 +19,23 @@ export const ABOUT_TEXT = `I'm an IT student based in Penang, Malaysia, currentl
 
 That mix gives me a practical, troubleshooting-first mindset: I've diagnosed faults across HVAC and BAS networks, kept banking apps running for internal teams, and dug through logs to catch problems before they became outages. Lately I've been pointing that same instinct toward cybersecurity and digital forensics, building BocorCheck, an OSINT-based tool that turns raw breach data into plain-language risk scores people can actually act on.
 
-Today I'm a Training Engineer at Microsoft Malaysia, and I've started a Pre-Master in Electrical Engineering at Universiti Sains Malaysia (USM). Alongside my CompTIA Security+ certification, I've completed 30 credentials from Cisco, Fortinet, Microsoft, Google, IBM, Splunk and Malaysia's Ministry of Digital, and placed Top 10 in the 3108 CTF: Bayang Satria 2025.`;
+Today I'm a Network Engineer (Training) at Microsoft Malaysia, working hands-on across network infrastructure, servers and day-to-day IT support, and I've started a Pre-Master in Electrical Engineering at Universiti Sains Malaysia (USM). Alongside my CompTIA Security+ certification, I've completed 30 credentials from Cisco, Fortinet, Microsoft, Google, IBM, Splunk and Malaysia's Ministry of Digital, and placed Top 10 in the 3108 CTF: Bayang Satria 2025.`;
 
 export const EXPERIENCE: Experience[] = [
   {
     id: "exp-microsoft",
-    role: "Training Engineer",
+    role: "Network Engineer (Training)",
     company: "Microsoft Malaysia",
     location: "Malaysia",
     start_date: "2026-12-01",
     end_date: null,
     is_current: true,
-    bullets: [],
+    bullets: [
+      "Supporting the installation, configuration and troubleshooting of LAN/WAN and Wi-Fi networks, including switches, routers, firewalls and access points.",
+      "Assisting with Windows Server setup and administration, including Active Directory, DNS/DHCP, user and group management, and routine patching and maintenance.",
+      "Monitoring network and server health, investigating alerts and connectivity issues, and escalating faults with clear diagnostic notes.",
+      "Providing on-site and remote IT support, diagnosing hardware, software and connectivity issues and documenting each resolution.",
+    ],
     sort_order: 0,
   },
   {

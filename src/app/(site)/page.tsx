@@ -18,7 +18,7 @@ export default function HomePage() {
     name: siteConfig.name,
     url: siteConfig.url,
     email: siteConfig.email,
-    jobTitle: "Training Engineer",
+    jobTitle: "Network Engineer (Training)",
     worksFor: { "@type": "Organization", name: "Microsoft Malaysia" },
     address: {
       "@type": "PostalAddress",

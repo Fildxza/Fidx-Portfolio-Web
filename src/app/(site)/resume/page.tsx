@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 /** Summary sentences are drawn only from facts already stated on the resume and About section. */
 const SUMMARY =
-  "IT student completing a Bachelor of Information Technology (Computer Forensics, CGPA 3.85) at UPNM, with hands-on experience in IT helpdesk support, building-automation systems and field technical support, plus a CompTIA Security+ certification. Built BocorCheck, an OSINT-based personal-data-exposure monitoring system, as a final year project. Currently a Training Engineer at Microsoft Malaysia and pursuing a Pre-Master in Electrical Engineering at Universiti Sains Malaysia (USM).";
+  "IT student completing a Bachelor of Information Technology (Computer Forensics, CGPA 3.85) at UPNM, with hands-on experience in IT helpdesk support, building-automation systems and field technical support, plus a CompTIA Security+ certification. Built BocorCheck, an OSINT-based personal-data-exposure monitoring system, as a final year project. Currently a Network Engineer (Training) at Microsoft Malaysia, working across networking, servers and IT support, and pursuing a Pre-Master in Electrical Engineering at Universiti Sains Malaysia (USM).";
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <h3 className="mb-3 border-b border-border/60 pb-1 text-xs print:mb-1.5 print:pb-0.5 font-semibold uppercase tracking-widest text-brand print:text-black">
