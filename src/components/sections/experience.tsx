@@ -14,7 +14,7 @@ export async function Experience() {
         <SectionHeading
           eyebrow="Experience"
           title="Where I've worked"
-          description="From field technical support to internal IT helpdesk operations."
+          description="From field technical support and IT helpdesk to network engineering."
         />
 
         <div className="relative mx-auto max-w-3xl">
@@ -32,9 +32,27 @@ export async function Experience() {
                   <Briefcase className="size-4.5" />
                 </div>
 
-                <div className="flex-1 rounded-2xl border border-border/60 bg-card/50 p-6">
+                <div
+                  className={cn(
+                    "flex-1 rounded-2xl border bg-card/50 p-6",
+                    job.is_current
+                      ? "border-brand/40 shadow-lg shadow-brand/10"
+                      : "border-border/60"
+                  )}
+                >
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                    <h3 className="font-semibold">{job.role}</h3>
+                    <h3 className="flex flex-wrap items-center gap-2 font-semibold">
+                      {job.role}
+                      {job.is_current && (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                          <span className="relative flex size-1.5">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/70" />
+                            <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+                          </span>
+                          Now
+                        </span>
+                      )}
+                    </h3>
                     <span className="text-xs text-muted-foreground">
                       {formatDateRange(job.start_date, job.end_date, job.is_current)}
                     </span>

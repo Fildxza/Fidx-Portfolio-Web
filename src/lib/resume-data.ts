@@ -6,6 +6,7 @@ import type {
   Project,
   SkillCategory,
 } from "@/lib/types";
+import { CERTIFICATE_GALLERY } from "@/lib/certificates-data";
 
 /**
  * Fallback content sourced directly from the resume. Used whenever Supabase
@@ -18,9 +19,25 @@ export const ABOUT_TEXT = `I'm an IT student based in Penang, Malaysia, currentl
 
 That mix gives me a practical, troubleshooting-first mindset: I've diagnosed faults across HVAC and BAS networks, kept banking apps running for internal teams, and dug through logs to catch problems before they became outages. Lately I've been pointing that same instinct toward cybersecurity and digital forensics, building BocorCheck, an OSINT-based tool that turns raw breach data into plain-language risk scores people can actually act on.
 
-I hold a CompTIA Security+ certification and I'm currently undergoing industrial training, where I'm building on infrastructure, networking, and security fundamentals in a real professional environment.`;
+Today I'm a Network Engineer (Training) at IPENET Solutions Sdn. Bhd., working hands-on across network infrastructure, ELV systems, servers and day-to-day IT support. Alongside my CompTIA Security+ certification, I've completed 30 credentials from Cisco, Fortinet, Microsoft, Google, IBM, Splunk and Malaysia's Ministry of Digital, and placed Top 10 in the 3108 CTF: Bayang Satria 2025.`;
 
 export const EXPERIENCE: Experience[] = [
+  {
+    id: "exp-ipenet",
+    role: "Network Engineer (Training)",
+    company: "IPENET Solutions Sdn. Bhd.",
+    location: "Malaysia",
+    start_date: "2026-11-01",
+    end_date: null,
+    is_current: true,
+    bullets: [
+      "Supporting the installation, configuration and troubleshooting of client LAN/WAN and Wi-Fi networks, including switches, routers, access points and structured cabling.",
+      "Working on ELV systems such as CCTV/IP surveillance and access control, from installation through testing and commissioning.",
+      "Assisting with server and system setup, user administration and routine maintenance across client environments.",
+      "Providing on-site and remote IT support, diagnosing hardware, software and connectivity issues and documenting each resolution.",
+    ],
+    sort_order: 0,
+  },
   {
     id: "exp-bas",
     role: "Building Automation (BAS) Technician",
@@ -190,7 +207,10 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     skills: [
       { id: "s-5", category_id: "cat-network", name: "LAN/WAN Diagnostics", proficiency: null, sort_order: 1 },
       { id: "s-6", category_id: "cat-network", name: "TCP/IP", proficiency: null, sort_order: 2 },
-      { id: "s-7", category_id: "cat-network", name: "Building Automation Systems (BAS)", proficiency: null, sort_order: 3 },
+      { id: "s-6b", category_id: "cat-network", name: "Switching, VLANs & Wi-Fi", proficiency: null, sort_order: 3 },
+      { id: "s-6c", category_id: "cat-network", name: "Network Security (Cisco · Fortinet)", proficiency: null, sort_order: 4 },
+      { id: "s-6d", category_id: "cat-network", name: "ELV Systems (CCTV, Access Control)", proficiency: null, sort_order: 5 },
+      { id: "s-7", category_id: "cat-network", name: "Building Automation Systems (BAS)", proficiency: null, sort_order: 6 },
     ],
   },
   {
@@ -206,6 +226,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { id: "s-19", category_id: "cat-security", name: "Autopsy, FTK Imager & Volatility", proficiency: null, sort_order: 6 },
       { id: "s-20", category_id: "cat-security", name: "ALEAPP / iLEAPP", proficiency: null, sort_order: 7 },
       { id: "s-21", category_id: "cat-security", name: "Sherlock, SpiderFoot & Maltego", proficiency: null, sort_order: 8 },
+      { id: "s-22", category_id: "cat-security", name: "Splunk (SIEM Search)", proficiency: null, sort_order: 9 },
+      { id: "s-23", category_id: "cat-security", name: "Microsoft Defender & Entra ID", proficiency: null, sort_order: 10 },
     ],
   },
   {
@@ -223,8 +245,11 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
 ];
 
-export const CERTIFICATES: Certificate[] = [
-  { id: "cert-security-plus", title: "CompTIA Security+ (SY0-701)", issuer: "CompTIA", issue_date: "2025", credential_url: null, file_url: null, image_url: null, sort_order: 1 },
+/**
+ * Older credentials listed on the resume that have no certificate image in
+ * /public/certificates. Shown as text under the gallery and on the resume page.
+ */
+export const EARLIER_CERTIFICATES: Certificate[] = [
   { id: "cert-cidb", title: "Construction Personnel Registration (Green Card)", issuer: "CIDB Malaysia", issue_date: null, credential_url: null, file_url: null, image_url: null, sort_order: 2 },
   { id: "cert-social-eng", title: "Social Engineering & Phishing in the Age of AI", issuer: "", issue_date: "2025", credential_url: null, file_url: null, image_url: null, sort_order: 3 },
   { id: "cert-java", title: "Java", issuer: "LearnQuest", issue_date: "2025", credential_url: null, file_url: null, image_url: null, sort_order: 4 },
@@ -233,5 +258,28 @@ export const CERTIFICATES: Certificate[] = [
   { id: "cert-apel", title: "APEL T6", issuer: "", issue_date: "2024", credential_url: null, file_url: null, image_url: null, sort_order: 7 },
 ];
 
-// No achievements were listed on the resume — add real ones from /admin.
-export const ACHIEVEMENTS: Achievement[] = [];
+/** Gallery credentials (with images) followed by the earlier resume-only ones. */
+export const CERTIFICATES: Certificate[] = [
+  ...CERTIFICATE_GALLERY.map((c, i) => ({
+    id: `cert-${c.slug}`,
+    title: c.title,
+    issuer: c.issuer,
+    issue_date: c.date,
+    credential_url: c.verifyUrl ?? null,
+    file_url: null,
+    image_url: c.image,
+    sort_order: i + 1,
+  })),
+  ...EARLIER_CERTIFICATES.map((c, i) => ({ ...c, sort_order: CERTIFICATE_GALLERY.length + i + 1 })),
+];
+
+export const ACHIEVEMENTS: Achievement[] = [
+  {
+    id: "ach-ctf-bayang-satria-2025",
+    title: "Top 10 — 3108 CTF: Bayang Satria 2025",
+    description:
+      "Placed in the top 10 of the 3108 CTF: Bayang Satria 2025 capture-the-flag cybersecurity competition, presented by Bahtera Digital Technology.",
+    date: null,
+    sort_order: 1,
+  },
+];

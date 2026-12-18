@@ -1,12 +1,14 @@
 import Link from "next/link";
-import { ArrowDown, Download, Mail } from "lucide-react";
+import { ArrowDown, Award, Download, Mail, Network, ShieldCheck, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GithubIcon, LinkedinIcon } from "@/components/shared/brand-icons";
 import { ProfilePhoto } from "@/components/shared/profile-photo";
+import { NetworkBackdrop } from "@/components/shared/network-backdrop";
 import { HeroTyping } from "@/components/sections/hero-typing";
 import { HeroEntrance, HeroPhotoFrame } from "@/components/sections/hero-motion";
 import { HeroGlance } from "@/components/sections/hero-glance";
-import { siteConfig } from "@/lib/constants";
+import { CURRENT_ROLE, siteConfig } from "@/lib/constants";
+import { CERT_TOTAL } from "@/lib/certificates-data";
 import { getLocalProfilePhoto, getLocalResumeUrl } from "@/lib/local-assets";
 import { getProfilePhotoUrl, getResumeUrl } from "@/lib/queries";
 
@@ -24,6 +26,7 @@ export async function Hero() {
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[620px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand/20 via-transparent to-transparent"
       />
+      <NetworkBackdrop className="absolute inset-x-0 top-0 -z-10 h-[760px] w-full opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)] dark:opacity-90" />
       <div
         aria-hidden
         className="pointer-events-none absolute -right-40 top-24 -z-10 size-[420px] rounded-full bg-brand/10 blur-3xl"
@@ -35,12 +38,13 @@ export async function Hero() {
 
       <div className="container-page grid items-center gap-14 pb-24 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
         <HeroEntrance>
-          <span className="inline-flex items-center gap-2 rounded-full border border-border/70 px-3.5 py-1.5 text-xs font-medium text-muted-foreground">
+          <span className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/60 px-3.5 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
             <span className="relative flex size-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/75" />
               <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
             </span>
-            Currently undergoing industrial training
+            {CURRENT_ROLE.title} @{" "}
+            <span className="text-foreground">{CURRENT_ROLE.company}</span>
           </span>
 
           <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-6xl">
@@ -105,6 +109,23 @@ export async function Hero() {
               priority
             />
           </div>
+
+          <FloatingChip className="-left-4 top-8 sm:-left-10" delay="0s">
+            <ShieldCheck className="size-4 text-[#c8102e]" />
+            CompTIA Security+
+          </FloatingChip>
+          <FloatingChip className="-right-3 top-[38%] sm:-right-8" delay="1.2s">
+            <Award className="size-4 text-amber-500" />
+            {CERT_TOTAL} credentials
+          </FloatingChip>
+          <FloatingChip className="-right-2 bottom-20 sm:-right-6" delay="3.6s">
+            <Trophy className="size-4 text-amber-500" />
+            Top 10 · CTF 2025
+          </FloatingChip>
+          <FloatingChip className="-left-2 bottom-8 sm:-left-6" delay="2.4s">
+            <Network className="size-4 text-brand" />
+            Network · ELV · Systems
+          </FloatingChip>
         </HeroPhotoFrame>
       </div>
 
@@ -120,5 +141,24 @@ export async function Hero() {
         </Link>
       </div>
     </section>
+  );
+}
+
+function FloatingChip({
+  children,
+  className,
+  delay,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay: string;
+}) {
+  return (
+    <div
+      className={`absolute z-10 inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/85 px-3 py-1.5 text-xs font-medium shadow-lg shadow-black/10 backdrop-blur animate-[float-y_6s_ease-in-out_infinite] motion-reduce:animate-none ${className ?? ""}`}
+      style={{ animationDelay: delay }}
+    >
+      {children}
+    </div>
   );
 }

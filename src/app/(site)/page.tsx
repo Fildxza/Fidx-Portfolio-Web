@@ -18,7 +18,8 @@ export default function HomePage() {
     name: siteConfig.name,
     url: siteConfig.url,
     email: siteConfig.email,
-    jobTitle: "IT Support & Computer Forensics Student",
+    jobTitle: "Network Engineer (Training)",
+    worksFor: { "@type": "Organization", name: "IPENET Solutions Sdn. Bhd." },
     address: {
       "@type": "PostalAddress",
       addressLocality: siteConfig.location,

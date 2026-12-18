@@ -249,3 +249,39 @@
     display: none !important;
   }
 }
+
+/* ── Motion: certificate wall + network backdrop ─────────────────── */
+@keyframes cert-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes cert-shine {
+  0%,
+  60% {
+    transform: translateX(0) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(450%) skewX(-12deg);
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .net-packet {
+    display: none;
+  }
+}

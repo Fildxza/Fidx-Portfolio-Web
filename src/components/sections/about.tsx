@@ -1,12 +1,18 @@
-import { GraduationCap, MapPin, ShieldCheck } from "lucide-react";
+import { Award, GraduationCap, MapPin, Network } from "lucide-react";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { ABOUT_TEXT } from "@/lib/resume-data";
-import { siteConfig } from "@/lib/constants";
+import { CURRENT_ROLE, siteConfig } from "@/lib/constants";
+import { CERT_TOTAL } from "@/lib/certificates-data";
 
 const FACTS = [
-  { icon: MapPin, label: "Based in", value: siteConfig.location },
+  {
+    icon: Network,
+    label: "Currently",
+    value: `${CURRENT_ROLE.title}, ${CURRENT_ROLE.companyLegal}`,
+  },
+  { icon: Award, label: "Certified", value: `CompTIA Security+ · ${CERT_TOTAL} credentials` },
   { icon: GraduationCap, label: "Studying", value: "B.IT (Computer Forensics), UNIRAZAK" },
-  { icon: ShieldCheck, label: "Certified", value: "CompTIA Security+" },
+  { icon: MapPin, label: "Based in", value: siteConfig.location },
 ];
 
 export function About() {

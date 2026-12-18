@@ -11,6 +11,10 @@ type Item = { icon: LucideIcon; label: string; href: string; value: number | str
 /** Recruiter-oriented snapshot. Every figure is counted from site data, never typed in by hand. */
 export async function HeroGlance() {
   const [experience, certificates] = await Promise.all([getExperience(), getCertificates()]);
+  // Match the Certifications section: count credentials that have a certificate image.
+  const withImage = certificates.filter((c) => c.image_url);
+  const shown = withImage.length > 0 ? withImage : certificates;
+  const certCount = shown.length;
 
   const items: Item[] = [
     { icon: Briefcase, label: "Technical roles held", href: "#experience", value: experience.length },
@@ -18,9 +22,9 @@ export async function HeroGlance() {
     { icon: FlaskConical, label: "Interactive labs", href: "#labs", value: LAB_COUNT },
     {
       icon: Award,
-      label: certificates.length === 1 ? "Certification" : "Certifications",
+      label: certCount === 1 ? "Certification" : "Certifications",
       href: "#certifications",
-      value: certificates.length === 1 ? certificates[0].title : certificates.length,
+      value: certCount === 1 ? shown[0].title : certCount,
     },
   ];
 

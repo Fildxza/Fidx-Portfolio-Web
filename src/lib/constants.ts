@@ -1,9 +1,9 @@
 export const siteConfig = {
   name: "Mohamad Fildza Azman",
   shortName: "Fildza",
-  title: "Mohamad Fildza Azman — IT & Computer Forensics",
+  title: "Mohamad Fildza Azman — Network Engineer (Training) & Security+",
   description:
-    "Portfolio of Mohamad Fildza Azman — IT student specializing in Computer Forensics, with hands-on experience in IT support, network diagnostics, systems administration, and cybersecurity.",
+    "Network Engineer (Training) at IPENET Solutions, working hands-on across networking, ELV systems, servers and IT support. CompTIA Security+ certified, 30 credentials earned, and a Computer Forensics degree in progress.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://fildza-portfolio.vercel.app",
   email: "mfildxza@gmail.com",
   phone: "+60 11-3600 5936",
@@ -42,19 +42,28 @@ export const FEATURED_REPO_ORDER = [
   "Nuha-E-Wallet",
 ] as const;
 
+/** The role currently held — drives the hero badge and About facts. */
+export const CURRENT_ROLE = {
+  title: "Network Engineer (Training)",
+  company: "IPENET Solutions",
+  companyLegal: "IPENET Solutions Sdn. Bhd.",
+} as const;
+
 export const NAV_LINKS = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Labs", href: "#labs" },
+  { label: "Certs", href: "#certifications" },
   { label: "GitHub", href: "#github" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
 export const TYPING_ROLES = [
+  "Network Engineer (Training)",
+  "Network · ELV · Systems",
+  "CompTIA Security+ Certified",
   "IT Support Specialist",
   "Computer Forensics Student",
-  "Network & Systems Troubleshooter",
-  "OSINT & Security Enthusiast",
 ] as const;
