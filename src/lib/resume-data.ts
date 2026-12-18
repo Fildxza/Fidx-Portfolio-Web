@@ -27,7 +27,7 @@ export const EXPERIENCE: Experience[] = [
     role: "Network Engineer (Training)",
     company: "Microsoft Malaysia",
     location: "Malaysia",
-    start_date: "2026-12-01",
+    start_date: "2026-11-01",
     end_date: null,
     is_current: true,
     bullets: [
