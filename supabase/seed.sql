@@ -30,14 +30,14 @@ insert into public.experience (role, company, location, start_date, end_date, is
 
 -- education
 insert into public.education (institution, credential, field, start_date, end_date, score, sort_order) values
-('Universiti Pertahanan Nasional Malaysia (UPNM)', 'Bachelor of Information Technology (Computer Forensics), Hons', 'Long-Distance Learning', '2024-01-01', null, 'CGPA: 3.85', 1),
+('Universiti Tun Abdul Razak (UNIRAZAK)', 'Bachelor of Information Technology (Computer Forensics), Hons', 'Long-Distance Learning', '2024-01-01', null, 'CGPA: 3.85', 1),
 ('Sijil Akademi Binaan Malaysia (ACMV)', 'Level 1–3', null, '2014-01-01', '2016-01-01', null, 2);
 
 -- projects
 insert into public.projects (title, slug, description, long_description, tech_stack, repo_url, is_pinned, is_featured, source, github_repo_name, sort_order) values
 ('BocorCheck — OSINT-Based Personal Data Exposure Monitoring & Risk Analysis System', 'bocorcheck',
   'Checks personal data exposure using OSINT techniques and the Have I Been Pwned (HIBP) API, translating raw breach data into a plain-language, tiered (Low/Medium/High/Critical) risk score.',
-  'Final Year Project at UPNM (Bachelor of IT – Computer Forensics). Built the backend with Python (Flask) and MySQL, integrated a local LLM (Ollama) to generate personalised, privacy-preserving mitigation guidance without sending user data to third-party AI services, and delivered real-time breach alerts via Telegram. Applied Agile SDLC across the design, development, and testing lifecycle, including structured user acceptance testing.',
+  'Final Year Project at UNIRAZAK (Bachelor of IT – Computer Forensics). Built the backend with Python (Flask) and MySQL, integrated a local LLM (Ollama) to generate personalised, privacy-preserving mitigation guidance without sending user data to third-party AI services, and delivered real-time breach alerts via Telegram. Applied Agile SDLC across the design, development, and testing lifecycle, including structured user acceptance testing.',
   array['Python', 'Flask', 'MySQL', 'Ollama', 'OSINT', 'HIBP API', 'Telegram Bot API'],
   'https://github.com/Fildxza/BocorCheck-OSINT', true, true, 'manual', 'BocorCheck-OSINT', 1),
 ('EMV Smart Card Security Analysis', 'emv-smart-card-security-analysis',

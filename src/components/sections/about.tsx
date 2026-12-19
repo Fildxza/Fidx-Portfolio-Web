@@ -11,7 +11,7 @@ const FACTS = [
     value: `${CURRENT_ROLE.title}, ${CURRENT_ROLE.companyLegal}`,
   },
   { icon: Award, label: "Certified", value: `CompTIA Security+ · ${CERT_TOTAL} credentials` },
-  { icon: GraduationCap, label: "Studying", value: "Pre-Master in EE, USM · B.IT (Computer Forensics), UPNM" },
+  { icon: GraduationCap, label: "Studying", value: "B.IT (Computer Forensics), UNIRAZAK" },
   { icon: MapPin, label: "Based in", value: siteConfig.location },
 ];
 

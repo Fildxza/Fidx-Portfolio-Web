@@ -1,9 +1,9 @@
 export const siteConfig = {
   name: "Mohamad Fildza Azman",
   shortName: "Fildza",
-  title: "Mohamad Fildza Azman — Network Engineer (Training) @ Microsoft Malaysia & Security+",
+  title: "Mohamad Fildza Azman — Network Engineer (Training) & Security+",
   description:
-    "Network Engineer (Training) at Microsoft Malaysia, working hands-on across networking, servers and IT support. Pre-Master in Electrical Engineering student at USM. CompTIA Security+ certified, 30 credentials earned, and a Computer Forensics degree in progress.",
+    "Network Engineer (Training) at IPENET Solutions, working hands-on across networking, ELV systems, servers and IT support. CompTIA Security+ certified, 30 credentials earned, and a Computer Forensics degree in progress.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://fildza-portfolio.vercel.app",
   email: "mfildxza@gmail.com",
   phone: "+60 11-3600 5936",
@@ -45,8 +45,8 @@ export const FEATURED_REPO_ORDER = [
 /** The role currently held — drives the hero badge and About facts. */
 export const CURRENT_ROLE = {
   title: "Network Engineer (Training)",
-  company: "Microsoft Malaysia",
-  companyLegal: "Microsoft Malaysia",
+  company: "IPENET Solutions",
+  companyLegal: "IPENET Solutions Sdn. Bhd.",
 } as const;
 
 export const NAV_LINKS = [
@@ -62,8 +62,7 @@ export const NAV_LINKS = [
 
 export const TYPING_ROLES = [
   "Network Engineer (Training)",
-  "Network · Servers · Systems",
-  "Pre-Master in EE @ USM",
+  "Network · ELV · Systems",
   "CompTIA Security+ Certified",
   "IT Support Specialist",
   "Computer Forensics Student",

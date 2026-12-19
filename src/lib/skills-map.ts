@@ -23,12 +23,13 @@ const CERT = (label: string): EvidenceSource => ({ kind: "cert", label });
 const STUDY = (label: string): EvidenceSource => ({ kind: "study", label });
 const LISTED = (label: string): EvidenceSource => ({ kind: "listed", label });
 
+const IPENET = WORK("IPENET Solutions");
 const QORVA = WORK("Qorva Technology");
 const PAVILION = WORK("Pavilion");
 const SCHINDLER = WORK("Antah Schindler");
 const BOCORCHECK = PROJECT("BocorCheck");
 const SECURITY_PLUS = CERT("CompTIA Security+");
-const UPNM = STUDY("UPNM");
+const UNIRAZAK = STUDY("UNIRAZAK");
 
 type SkillMeta = {
   short?: string;
@@ -86,12 +87,26 @@ const SKILL_META: Record<string, SkillMeta> = {
   },
   "lan/wan diagnostics": {
     short: "LAN/WAN Diagnostics",
-    note: "Diagnosed basic LAN/WAN connectivity issues to keep operations stable.",
-    sources: [QORVA],
+    note: "Diagnosed LAN/WAN connectivity issues at Qorva; now installing and troubleshooting client networks at IPENET.",
+    sources: [IPENET, QORVA],
   },
   "tcp/ip": {
     note: "Applied while diagnosing connectivity tickets.",
     sources: [QORVA],
+  },
+  "switching, vlans & wi-fi": {
+    note: "Configuring switches, VLANs and access points on client networks, including segmenting ELV devices.",
+    sources: [IPENET],
+  },
+  "elv systems (cctv, access control, intercom, pa, matv)": {
+    short: "ELV Systems",
+    note: "Deploying CCTV/IP surveillance, door access, intercom, PA/BGM, MATV/IPTV and intruder alarms, from installation to commissioning.",
+    sources: [IPENET],
+  },
+  "structured cabling (cat6 & fibre)": {
+    short: "Structured Cabling",
+    note: "Site survey, cable pulling, termination, labelling and certification testing.",
+    sources: [IPENET],
   },
   "building automation systems (bas)": {
     short: "Building Automation",
@@ -115,7 +130,7 @@ const SKILL_META: Record<string, SkillMeta> = {
   "computer forensics fundamentals": {
     short: "Forensics Fundamentals",
     note: "Studied as part of the B.IT (Computer Forensics) degree.",
-    sources: [UPNM],
+    sources: [UNIRAZAK],
   },
   python: {
     note: "Backend language for BocorCheck.",
@@ -136,7 +151,7 @@ const SKILL_META: Record<string, SkillMeta> = {
   },
   "agile sdlc": {
     note: "Applied across design, development and structured user acceptance testing on the final year project.",
-    sources: [BOCORCHECK, UPNM],
+    sources: [BOCORCHECK, UNIRAZAK],
   },
 };
 

@@ -15,26 +15,27 @@ import { CERTIFICATE_GALLERY } from "@/lib/certificates-data";
  * connected, everything here becomes editable from /admin instead.
  */
 
-export const ABOUT_TEXT = `I'm an IT student based in Penang, Malaysia, currently finishing a degree in Computer Forensics at UPNM while holding down real operational IT work on the side. My path into this field wasn't purely academic — it started on the ground, maintaining building automation systems and elevator controllers, then moved into IT helpdesk work resolving hardware, software, and network tickets for end users.
+export const ABOUT_TEXT = `I'm an IT student based in Penang, Malaysia, currently finishing a degree in Computer Forensics at UNIRAZAK while holding down real operational IT work on the side. My path into this field wasn't purely academic — it started on the ground, maintaining building automation systems and elevator controllers, then moved into IT helpdesk work resolving hardware, software, and network tickets for end users.
 
 That mix gives me a practical, troubleshooting-first mindset: I've diagnosed faults across HVAC and BAS networks, kept banking apps running for internal teams, and dug through logs to catch problems before they became outages. Lately I've been pointing that same instinct toward cybersecurity and digital forensics, building BocorCheck, an OSINT-based tool that turns raw breach data into plain-language risk scores people can actually act on.
 
-Today I'm a Network Engineer (Training) at Microsoft Malaysia, working hands-on across network infrastructure, servers and day-to-day IT support, and I've started a Pre-Master in Electrical Engineering at Universiti Sains Malaysia (USM). Alongside my CompTIA Security+ certification, I've completed 30 credentials from Cisco, Fortinet, Microsoft, Google, IBM, Splunk and Malaysia's Ministry of Digital, and placed Top 10 in the 3108 CTF: Bayang Satria 2025.`;
+Today I'm a Network Engineer (Training) at IPENET Solutions Sdn. Bhd., working hands-on across network infrastructure, ELV systems, servers and day-to-day IT support. Alongside my CompTIA Security+ certification, I've completed 30 credentials from Cisco, Fortinet, Microsoft, Google, IBM, Splunk and Malaysia's Ministry of Digital, and placed Top 10 in the 3108 CTF: Bayang Satria 2025.`;
 
 export const EXPERIENCE: Experience[] = [
   {
-    id: "exp-microsoft",
+    id: "exp-ipenet",
     role: "Network Engineer (Training)",
-    company: "Microsoft Malaysia",
+    company: "IPENET Solutions Sdn. Bhd.",
     location: "Malaysia",
     start_date: "2026-11-01",
     end_date: null,
     is_current: true,
     bullets: [
-      "Supporting the installation, configuration and troubleshooting of LAN/WAN and Wi-Fi networks, including switches, routers, firewalls and access points.",
-      "Assisting with Windows Server setup and administration, including Active Directory, DNS/DHCP, user and group management, and routine patching and maintenance.",
-      "Monitoring network and server health, investigating alerts and connectivity issues, and escalating faults with clear diagnostic notes.",
-      "Providing on-site and remote IT support, diagnosing hardware, software and connectivity issues and documenting each resolution.",
+      "Installing, configuring and troubleshooting client LAN/WAN and Wi-Fi networks, including switches, routers, firewalls and access points.",
+      "Deploying ELV systems end to end: CCTV/IP surveillance with NVR/VMS, door access control, video intercom, PA and background music, MATV/IPTV, and intruder alarm systems.",
+      "Running structured cabling (Cat6 and fibre) from site survey through cable pulling, termination, labelling and certification testing.",
+      "Integrating ELV devices onto the IP network with VLAN segmentation and IP addressing, then testing, commissioning and preparing as-built and handover documentation.",
+      "Supporting server and system setup, plus on-site and remote IT support: diagnosing hardware, software and connectivity issues and documenting each resolution.",
     ],
     sort_order: 0,
   },
@@ -129,18 +130,8 @@ export const EXPERIENCE: Experience[] = [
 
 export const EDUCATION: Education[] = [
   {
-    id: "edu-usm",
-    institution: "Universiti Sains Malaysia (USM)",
-    credential: "Pre-Master in Electrical Engineering",
-    field: null,
-    start_date: "2026-12-01",
-    end_date: null,
-    score: null,
-    sort_order: 0,
-  },
-  {
-    id: "edu-upnm",
-    institution: "Universiti Pertahanan Nasional Malaysia (UPNM)",
+    id: "edu-unirazak",
+    institution: "Universiti Tun Abdul Razak (UNIRAZAK)",
     credential: "Bachelor of Information Technology (Computer Forensics), Hons",
     field: "Long-Distance Learning",
     start_date: "2024-01-01",
@@ -168,7 +159,7 @@ export const PROJECTS: Project[] = [
     description:
       "Checks personal data exposure using OSINT techniques and the Have I Been Pwned (HIBP) API, translating raw breach data into a plain-language, tiered (Low/Medium/High/Critical) risk score.",
     long_description:
-      "Final Year Project at UPNM (Bachelor of IT – Computer Forensics). Built the backend with Python (Flask) and MySQL, integrated a local LLM (Ollama) to generate personalised, privacy-preserving mitigation guidance without sending user data to third-party AI services, and delivered real-time breach alerts via Telegram. Applied Agile SDLC across the design, development, and testing lifecycle, including structured user acceptance testing.",
+      "Final Year Project at UNIRAZAK (Bachelor of IT – Computer Forensics). Built the backend with Python (Flask) and MySQL, integrated a local LLM (Ollama) to generate personalised, privacy-preserving mitigation guidance without sending user data to third-party AI services, and delivered real-time breach alerts via Telegram. Applied Agile SDLC across the design, development, and testing lifecycle, including structured user acceptance testing.",
     tech_stack: ["Python", "Flask", "MySQL", "Ollama", "OSINT", "HIBP API", "Telegram Bot API"],
     repo_url: "https://github.com/Fildxza/BocorCheck-OSINT",
     live_url: null,
@@ -219,8 +210,9 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { id: "s-6", category_id: "cat-network", name: "TCP/IP", proficiency: null, sort_order: 2 },
       { id: "s-6b", category_id: "cat-network", name: "Switching, VLANs & Wi-Fi", proficiency: null, sort_order: 3 },
       { id: "s-6c", category_id: "cat-network", name: "Network Security (Cisco · Fortinet)", proficiency: null, sort_order: 4 },
-      { id: "s-6d", category_id: "cat-network", name: "ELV Systems (CCTV, Access Control)", proficiency: null, sort_order: 5 },
-      { id: "s-7", category_id: "cat-network", name: "Building Automation Systems (BAS)", proficiency: null, sort_order: 6 },
+      { id: "s-6d", category_id: "cat-network", name: "ELV Systems (CCTV, Access Control, Intercom, PA, MATV)", proficiency: null, sort_order: 5 },
+      { id: "s-6e", category_id: "cat-network", name: "Structured Cabling (Cat6 & Fibre)", proficiency: null, sort_order: 6 },
+      { id: "s-7", category_id: "cat-network", name: "Building Automation Systems (BAS)", proficiency: null, sort_order: 7 },
     ],
   },
   {
